@@ -1,69 +1,91 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const steps = [
+  { num: "01", title: "Pick a category", text: "Choose the topic you want to be tested on." },
+  { num: "02", title: "Answer fast", text: "Each question runs against the clock." },
+  { num: "03", title: "See your score", text: "Find out what you know, then go again." },
+];
+
+const tickerItems = Array.from({ length: 12 }, (_, i) =>
+  i % 2 === 0 ? "</> CODED Trivia" : "</> Test what you know",
+);
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <nav className="ce-nav" aria-label="Main">
+        <Link className="ce-nav__brand" href="/">
+          CODED<span>.</span>
+        </Link>
+        <ul className="ce-nav__links">
+          <li>
+            <a href="#how-it-works">How it works</a>
+          </li>
+        </ul>
+        <a className="ce-btn ce-btn--primary" href="#">
+          Start playing
+        </a>
+      </nav>
+
+      <main className="flex-1">
+        <section className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
+          <span className="ce-eyebrow">Trivia</span>
+          <h1 className="display-xl mt-4 max-w-[14ch]">Test what you know.</h1>
+          <p className="lead mt-6 max-w-[60ch] text-text-muted">
+            Quick rounds of questions across topics you care about. Answer, score, and come back
+            for more.
           </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a className="ce-btn ce-btn--primary" href="#">
+              Start playing <span className="ce-arrow" aria-hidden="true">→→</span>
+            </a>
+            <a className="ce-btn ce-btn--secondary" href="#how-it-works">
+              How it works
+            </a>
+          </div>
+        </section>
+
+        <div className="ce-ticker" aria-hidden="true">
+          <div className="ce-ticker__track">
+            {tickerItems.map((item, i) => (
+              <span key={i}>{item}</span>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <section id="how-it-works" className="bg-surface-alt">
+          <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
+            <span className="ce-eyebrow">How it works</span>
+            <h2 className="h2 mt-3">Three steps to play.</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {steps.map((step) => (
+                <div key={step.num} className="ce-step"
+                  style={{ background: "var(--surface-raised)", boxShadow: "var(--shadow-card)" }}
+                >
+                  <span className="ce-step__num">{step.num}</span>
+                  <h3 className="ce-step__title">{step.title}</h3>
+                  <p className="ce-step__text">{step.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ce-inverse">
+          <div className="mx-auto max-w-[1200px] px-6 py-16 md:py-24">
+            <h2 className="h2 max-w-[20ch]">Ready for the first round?</h2>
+            <div className="mt-8">
+              <a className="ce-btn ce-btn--primary" href="#">
+                Start playing <span className="ce-arrow" aria-hidden="true">→→</span>
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="bg-ink-900 text-sand-50">
+        <div className="mx-auto max-w-[1200px] px-6 py-8 small">CODED Trivia</div>
+      </footer>
+    </>
   );
 }

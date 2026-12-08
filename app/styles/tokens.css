@@ -1,0 +1,96 @@
+/* CODED Ember — generated from tokens.json */
+
+:root, [data-theme="light"] {
+  --orange-500: #ff6b1a;
+  --orange-700: #c2410c;
+  --orange-300: #ff8a47;
+  --orange-100: #ffe8d6;
+  --ink-900: #1e130c;
+  --ink-700: #3a2a20;
+  --sand-50: #fff6ee;
+  --gray-300: #d2d2d2;
+  --black: #1a1a1a;
+  --white: #ffffff;
+  --surface: var(--white);
+  --surface-alt: var(--sand-50);
+  --surface-raised: var(--white);
+  --surface-tint: var(--orange-100);
+  --surface-inverse: var(--ink-900);
+  --text: var(--black);
+  --text-muted: #5c4a3e;
+  --text-inverse: var(--sand-50);
+  --inverse-action: var(--orange-500);
+  --on-inverse-action: var(--ink-900);
+  --accent: var(--orange-500);
+  --on-accent: var(--ink-900);
+  --accent-hover: var(--orange-700);
+  --accent-text: var(--orange-700);
+  --border: #eadfd5;
+  --border-strong: #8a7566;
+  --focus: var(--orange-700);
+  --shadow-card: 0 1px 2px rgba(30, 19, 12, 0.06), 0 12px 32px rgba(30, 19, 12, 0.08);
+  --shadow-lift: 0 2px 4px rgba(30, 19, 12, 0.08), 0 20px 48px rgba(194, 65, 12, 0.18);
+}
+
+[data-theme="dark"] {
+  --surface: var(--ink-900);
+  --surface-alt: #2a1c13;
+  --surface-raised: var(--ink-700);
+  --surface-tint: #4a2a17;
+  --surface-inverse: var(--orange-500);
+  --text: var(--sand-50);
+  --text-muted: #c9b6a8;
+  --text-inverse: var(--ink-900);
+  --inverse-action: var(--ink-900);
+  --on-inverse-action: var(--sand-50);
+  --accent: var(--orange-500);
+  --on-accent: var(--ink-900);
+  --accent-hover: var(--orange-300);
+  --accent-text: var(--orange-300);
+  --border: #4a382c;
+  --border-strong: #9c8676;
+  --focus: var(--orange-300);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 20px 48px rgba(255, 107, 26, 0.18);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --font-display: Archivo, "Arial Black", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+.display-xl { font-family: var(--font-display); font-size: 80px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; }
+
+.h1 { font-family: var(--font-display); font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.025em; }
+
+.h2 { font-family: var(--font-display); font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+
+.h3 { font-family: var(--font-display); font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+
+.stat { font-family: var(--font-display); font-size: 64px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; }
+
+.lead { font-family: var(--font-sans); font-size: 20px; line-height: 30px; font-weight: 400; }
+
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; }
+
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+
+.button { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 600; }
+
+.eyebrow { font-family: var(--font-mono); font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0.14em; }
+
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 400; }
